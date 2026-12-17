@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>蓝纸 · 作品总闸 — Batianxieshen1</title>
+<meta name="description" content="蓝纸 · 个人作品总闸与在线站点索引：集中收录朝夕、Focus Room、电商增长情报、问律、ActionPulse、OpenJob 与蓝纸札记。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="蓝纸 · 作品总闸">
+<meta property="og:description" content="一个人的造物索引：网页工具、数据看板、学习应用与博客札记。">
+<meta property="og:url" content="https://batianxieshen1.github.io/">
+<meta property="og:image" content="https://batianxieshen1.github.io/blog/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317160f'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%232f5fe0'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%232f5fe0' stroke-opacity='.35' stroke-width='2'/%3E%3C/svg%3E">
+<script>
+/* 与 /blog/ 共享同一份 localStorage("theme")，首屏前落盘避免闪白 */
+(function () {
+  try {
+    var saved = localStorage.getItem('theme');
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  } catch (e) {}
+})();
+</script>
+<style>
+html { color-scheme: light dark; }
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+
+:root {
+  --paper: #f4f2ec;
+  --paper-2: #ece9e0;
+  --card: #faf8f3;
+  --card-hover: #ffffff;
+  --ink: #17160f;
+  --ink-2: #43413a;
+  --muted: #66635a;
+  --hairline: #dcd8cb;
+  --accent: #2f5fe0;
+  --accent-ink: #2449b8;
+  --accent-soft: rgba(47, 95, 224, .1);
+  --live: #1f8a5b;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-disp: "Space Grotesk", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --paper: #14130f;
+  --paper-2: #1c1b16;
+  --card: #1b1a15;
+  --card-hover: #22211b;
+  --ink: #ece9df;
+  --ink-2: #c8c5b9;
+  --muted: #9c998d;
+  --hairline: #2e2d26;
+  --accent: #7b93f2;
+  --accent-ink: #9db1f5;
+  --accent-soft: rgba(123, 147, 242, .16);
+  --live: #48c78e;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.65;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 细纸面颗粒，与 /blog/ 一脉相承 */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme="dark"] body::after { opacity: .05; }
+
+::selection { background: var(--accent); color: #fff; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+.wrap {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 4vw, 40px);
+}
+
+/* ---------- 顶栏 ---------- */
+header {
+  border-bottom: 1px solid var(--hairline);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.topbar {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-disp);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: .02em;
+}
+.brand .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.brand small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav a,
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-size: 13px;
+  color: var(--ink-2);
+  transition: background 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
+}
+.nav a:hover,
+.theme-btn:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.theme-btn {
+  border: 1px solid var(--hairline);
+  padding: 6px 11px;
+}
+.theme-btn svg { width: 15px; height: 15px; flex: none; }
+
+/* ---------- 首屏陈述 ---------- */
+main { flex: 1; padding: clamp(32px, 5vw, 56px) 0 clamp(44px, 6vw, 72px); }
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding-bottom: clamp(28px, 4vw, 40px);
+  border-bottom: 1px solid var(--hairline);
+}
+.hero-copy { max-width: 600px; }
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin-bottom: 10px;
+}
+.hero h1 {
+  font-family: var(--font-disp);
+  font-size: clamp(26px, 3.8vw, 40px);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -.01em;
+}
+.hero p {
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--ink-2);
+  line-height: 1.8;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 20px;
+  border-radius: 99px;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 160ms var(--ease), background 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease);
+}
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+}
+.btn-primary:hover {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.btn-ghost {
+  border: 1px solid var(--hairline);
+  background: var(--card);
+  color: var(--ink);
+}
+.btn-ghost:hover {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+/* ---------- 作品总闸网格 ---------- */
+.section-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: clamp(26px, 3.6vw, 38px) 0 18px;
+}
+.sec-label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sec-label .idx { color: var(--accent); font-weight: 700; }
+.sec-label b { color: var(--ink); font-weight: 600; font-family: var(--font-body); letter-spacing: .02em; }
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pill {
+  padding: 5px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+  border: 1px solid var(--hairline);
+  background: transparent;
+  transition: background 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
+}
+.pill:hover { border-color: var(--ink-2); color: var(--ink); }
+.pill[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 20px 18px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  transition: transform 200ms var(--ease), border-color 200ms var(--ease), background 200ms var(--ease), box-shadow 200ms var(--ease);
+}
+.work-card[hidden] { display: none; }
+.work-card:hover {
+  background: var(--card-hover);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--hairline));
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -18px rgba(23, 22, 15, .28);
+}
+[data-theme="dark"] .work-card:hover {
+  box-shadow: 0 14px 32px -16px rgba(0, 0, 0, .65);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.card-num {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: .1em;
+  color: var(--muted);
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--muted);
+}
+.status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--live);
+}
+.status.repo i { background: var(--muted); }
+
+.work-card h2 {
+  font-family: var(--font-disp);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.work-card .arrow {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--muted);
+  transition: transform 180ms var(--ease), color 180ms var(--ease);
+}
+.work-card:hover .arrow {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+.work-card p {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  line-height: 1.65;
+  flex: 1;
+}
+.card-foot {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.card-path {
+  color: var(--accent-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- 博客直通条 ---------- */
+.blog-strip {
+  margin-top: 22px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  border: 1px solid var(--hairline);
+  background: var(--paper-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.blog-strip h3 {
+  font-size: 15px;
+  font-weight: 700;
+}
+.blog-strip p {
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+.blog-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.blog-links a {
+  padding: 6px 13px;
+  border-radius: 99px;
+  border: 1px solid var(--hairline);
+  background: var(--card);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: border-color 150ms var(--ease), color 150ms var(--ease);
+}
+.blog-links a:hover { border-color: var(--accent); color: var(--accent-ink); }
+
+/* ---------- 页脚 ---------- */
+footer {
+  border-top: 1px solid var(--hairline);
+  padding: 20px 0 28px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.foot-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+}
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.foot-links a:hover { color: var(--ink); }
+
+@media (max-width: 560px) {
+  .brand small { display: none; }
+  .nav a.hide-sm { display: none; }
+  .blog-strip { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="/">
+      <span class="dot" aria-hidden="true"></span>
+      <span>蓝纸</span>
+      <small>Index</small>
+    </a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="/blog/">博客札记</a>
+      <a class="hide-sm" href="/blog/now/">此刻</a>
+      <a href="https://github.com/Batianxieshen1" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="切换浅色或深色主题" title="切换浅色 / 深色">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span id="themeText">深色</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Batianxieshen1.github.io · Portal</div>
+      <h1>蓝纸 · 作品总闸</h1>
+      <p>一个人的造物索引——把日常痛点、数据分析与期末复习，做成打开就能用的静态网页工具、交互看板与开源工作流。</p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/blog/">进入「蓝纸 · 造物与札记」 →</a>
+      <a class="btn btn-ghost" href="https://github.com/Batianxieshen1" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
+    </div>
+  </section>
+
+  <div class="section-bar">
+    <div class="sec-label">
+      <span class="idx">01</span>
+      <b>在线造物与开源项目</b>
+      <span id="worksCount" aria-live="polite">· 6 WORKS</span>
+    </div>
+    <div class="filter-pills" role="group" aria-label="按类别筛选作品">
+      <button type="button" class="pill" data-cat="all" aria-pressed="true">全部</button>
+      <button type="button" class="pill" data-cat="tool" aria-pressed="false">效率与专注</button>
+      <button type="button" class="pill" data-cat="data" aria-pressed="false">数据与 AI</button>
+      <button type="button" class="pill" data-cat="study" aria-pressed="false">学习工具</button>
+    </div>
+  </div>
+
+  <section class="grid" id="worksGrid" aria-label="作品列表">
+    <a class="work-card" href="/zhaxi-sub/" data-tags="tool">
+      <div class="card-top">
+        <span class="card-num">01</span>
+        <span class="status"><i></i>LIVE PWA</span>
+      </div>
+      <h2><span>朝夕 · Dawn Ledger</span><span class="arrow" aria-hidden="true">↗</span></h2>
+      <p>把年费细算到每一天的本地优先订阅成本账本：驾驶舱/经典双布局、多币种汇率、OLED 纯黑模式与 AES-256 端对端云同步。</p>
+      <div class="card-foot">
+        <span class="card-path">/zhaxi-sub/</span>
+        <span>Vanilla · PWA</span>
+      </div>
+    </a>
+
+    <a class="work-card" href="/focus-room/" data-tags="tool study">
+      <div class="card-top">
+        <span class="card-num">02</span>
+        <span class="status"><i></i>LIVE APP</span>
+      </div>
+      <h2><span>Focus Room · 影院自习室</span><span class="arrow" aria-hidden="true">↗</span></h2>
+      <p>沉浸式无干扰自习空间：12 帧自然场景影像、多轨白噪音混音器、24/7 自习电台、双耳节拍与番茄专注计时。</p>
+      <div class="card-foot">
+        <span class="card-path">/focus-room/</span>
+        <span>Next.js · Web Audio</span>
+      </div>
+    </a>
+
+    <a class="work-card" href="/ecommerce-growth-analysis/" data-tags="data">
+      <div class="card-top">
+        <span class="card-num">03</span>
+        <span class="status"><i></i>LIVE DASHBOARD</span>
+      </div>
+      <h2><span>电商增长情报 · Growth Ledger</span><span class="arrow" aria-hidden="true">↗</span></h2>
+      <p>Olist 9.8 万单与高复购 DTC 对照增长看板：报刊情报 / 焦棕画廊双风格，内置纯浏览器 CSV 实时算图、Cohort 留存与 RFM 象限。</p>
+      <div class="card-foot">
+        <span class="card-path">/ecommerce-growth-analysis/</span>
+        <span>Next.js · ECharts</span>
+      </div>
+    </a>
+
+    <a class="work-card" href="/deqbank/" data-tags="study">
+      <div class="card-top">
+        <span class="card-num">04</span>
+        <span class="status"><i></i>OFFLINE HTML</span>
+      </div>
+      <h2><span>问律 · DeqBank</span><span class="arrow" aria-hidden="true">↗</span></h2>
+      <p>大数据伦理与法律期末刷题单文件工具：216 题 8 套等值卷、法典宣纸 / 靛蓝极光双皮肤、分组答题卡与背题主动回忆遮罩。</p>
+      <div class="card-foot">
+        <span class="card-path">/deqbank/</span>
+        <span>Zero-Dep HTML</span>
+      </div>
+    </a>
+
+    <a class="work-card" href="/ActionPulse/" data-tags="tool">
+      <div class="card-top">
+        <span class="card-num">05</span>
+        <span class="status"><i></i>LIVE PWA</span>
+      </div>
+      <h2><span>ActionPulse · 四象限待办</span><span class="arrow" aria-hidden="true">↗</span></h2>
+      <p>融合艾森豪威尔四象限、时间轴规划、键盘快捷录入与本地持久化的个人任务管理 PWA。</p>
+      <div class="card-foot">
+        <span class="card-path">/ActionPulse/</span>
+        <span>React · Vite</span>
+      </div>
+    </a>
+
+    <a class="work-card" href="https://github.com/Batianxieshen1/OpenJob" target="_blank" rel="noopener noreferrer" data-tags="data tool">
+      <div class="card-top">
+        <span class="card-num">06</span>
+        <span class="status repo"><i></i>OPEN SOURCE</span>
+      </div>
+      <h2><span>OpenJob · AI 求职工作台</span><span class="arrow" aria-hidden="true">↗</span></h2>
+      <p>本地部署的 AI 求职进度追踪与收件箱同步工作台，覆盖岗位投递管道、面试复盘与简历匹配工作流。</p>
+      <div class="card-foot">
+        <span class="card-path">github.com/Batianxieshen1/OpenJob</span>
+        <span>FastAPI · React</span>
+      </div>
+    </a>
+  </section>
+
+  <section class="blog-strip" aria-label="博客快速入口">
+    <div>
+      <h3>想看造物复盘与技术札记？</h3>
+      <p>所有项目的设计取舍、开源贡献流水线记录与近期动态，都归档在「蓝纸」博客。</p>
+    </div>
+    <div class="blog-links">
+      <a href="/blog/">全部文章</a>
+      <a href="/blog/now/">此刻 · Now</a>
+      <a href="/blog/revisions/">修订日志</a>
+      <a href="/blog/feed.xml">RSS 订阅</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© 2026 Batianxieshen1 · 蓝纸作品总闸（纯静态零依赖）</span>
+    <div class="foot-links">
+      <a href="/blog/">蓝纸博客</a>
+      <a href="https://github.com/Batianxieshen1" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="/.well-known/assetlinks.json">TWA AssetLinks</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  var icon = document.getElementById('themeIcon');
+  var text = document.getElementById('themeText');
+
+  function syncThemeUI() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    if (text) text.textContent = dark ? '浅色' : '深色';
+    if (icon) {
+      icon.innerHTML = dark
+        ? '<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    }
+  }
+
+  syncThemeUI();
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      syncThemeUI();
+    });
+  }
+
+  var pills = document.querySelectorAll('.filter-pills .pill');
+  var cards = document.querySelectorAll('#worksGrid .work-card');
+  var countEl = document.getElementById('worksCount');
+  var total = cards.length;
+  pills.forEach(function (pill) {
+    pill.addEventListener('click', function () {
+      var cat = pill.getAttribute('data-cat');
+      var shown = 0;
+      pills.forEach(function (p) { p.setAttribute('aria-pressed', p === pill ? 'true' : 'false'); });
+      cards.forEach(function (card) {
+        var tags = (card.getAttribute('data-tags') || '').split(/\s+/);
+        var hide = cat !== 'all' && tags.indexOf(cat) === -1;
+        card.hidden = hide;
+        if (!hide) shown++;
+      });
+      if (countEl) {
+        countEl.textContent = cat === 'all' ? ('· ' + total + ' WORKS') : ('· ' + shown + ' / ' + total + ' WORKS');
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
