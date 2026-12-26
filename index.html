@@ -23,6 +23,7 @@
 })();
 </script>
 <style>
+.phrase { white-space: nowrap; }
 html { color-scheme: light dark; }
 html[data-theme="light"] { color-scheme: light; }
 html[data-theme="dark"] { color-scheme: dark; }
@@ -47,9 +48,9 @@ html[data-theme="dark"] { color-scheme: dark; }
   --emerald: #1f8a5b;
   --violet: #6d4cd9;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --font-disp: "Space Grotesk", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
-  --font-body: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --font-disp: "Space Grotesk", var(--font-body);
+  --font-body: "Microsoft YaHei", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, var(--font-body);
 }
 
 [data-theme="dark"] {
@@ -179,7 +180,7 @@ header {
 .theme-btn svg { width: 15px; height: 15px; flex: none; }
 
 /* ---------- 首屏陈述 ---------- */
-main { flex: 1; padding: clamp(28px, 4.5vw, 50px) 0 clamp(44px, 6vw, 72px); }
+main.wrap { flex: 1; padding-block: clamp(28px, 4.5vw, 50px) clamp(44px, 6vw, 72px); }
 
 .hero {
   display: flex;
@@ -499,6 +500,33 @@ main { flex: 1; padding: clamp(28px, 4.5vw, 50px) 0 clamp(44px, 6vw, 72px); }
   flex: none;
 }
 
+/* OpenJob 的三个入口保持独立，主链接覆盖卡片空白区。 */
+.job-card { position: relative; }
+.job-links { justify-content: flex-start; flex-wrap: wrap; gap: 0 16px; font: 600 12px var(--font-body); color: var(--ink-2); padding-top: 4px; }
+.job-links a { display: inline-flex; align-items: center; min-height: 32px; }
+.job-links .job-demo { color: var(--accent-ink); }
+.job-demo::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.job-links a:not(.job-demo) { position: relative; z-index: 2; }
+.job-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.job-demo:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 16px; }
+@media (max-width: 720px) {
+  .nav a, .theme-btn, .pill, .job-links a, .blog-strip a { min-height: 44px; display: inline-flex; align-items: center; }
+  .nav a, .theme-btn { padding-inline: 8px; }
+  .hero p { text-wrap: balance; }
+  .hero p br { display: none; }
+  .hero-actions .btn { padding-inline: 12px; font-size: 13px; min-height: 44px; }
+  .hero-actions { gap: 8px; }
+  .pill { padding-inline: 10px; }
+  .card-role, .card-stack { color: var(--ink-2); }
+  .card-body { padding-inline: 14px; }
+}
+@media (max-width: 365px) {
+  .nav { gap: 1px; }
+  .hero-actions .btn { padding-inline: 9px; font-size: 12px; }
+  .filter-pills { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .pill { justify-content: center; }
+  .job-links { gap: 0 10px; }
+}
 /* ---------- 博客直通条 ---------- */
 .blog-strip {
   margin-top: 22px;
@@ -597,7 +625,7 @@ footer {
     <div class="hero-copy">
       <div class="eyebrow">Batianxieshen1.github.io · Portal</div>
       <h1>蓝纸 · 作品总闸</h1>
-      <p>一个人的造物索引——把日常痛点、数据分析与期末复习，做成打开就能用的静态网页工具、交互看板与开源工作流。</p>
+      <p>华南师范大学在读，关注 AI 产品、<wbr><span class="phrase">数据分析与商业应用开发。</span><br><span class="phrase">喜欢从真实问题出发，</span><wbr><span class="phrase">把想法做成可以使用的产品。</span></p>
     </div>
     <div class="hero-actions">
       <a class="btn btn-primary" href="/blog/">进入「蓝纸 · 造物与札记」 →</a>
@@ -620,111 +648,60 @@ footer {
   </div>
 
   <section class="grid" id="worksGrid" aria-label="作品列表">
-    <!-- 01 朝夕 · 订阅每日成本账本 -->
-    <a class="work-card" href="/zhaxi-sub/" data-tags="tool">
-      <div class="card-visual v-zhaxi" aria-hidden="true">
+    <!-- 01 OpenJob · AI 求职工作台 -->
+    <article class="work-card job-card" data-tags="data tool">
+      <div class="card-visual v-job" aria-hidden="true">
         <svg class="scene" viewBox="0 0 320 156" fill="none">
-          <!-- 左侧环形占比图 -->
-          <rect x="14" y="34" width="128" height="106" rx="12" fill="var(--card)" stroke="var(--hairline)" stroke-width="1"/>
-          <circle cx="78" cy="85" r="30" stroke="var(--stage-2)" stroke-width="10"/>
-          <circle cx="78" cy="85" r="30" stroke="var(--amber)" stroke-width="10" stroke-dasharray="84 105" stroke-dashoffset="0" stroke-linecap="round"/>
-          <circle cx="78" cy="85" r="30" stroke="var(--accent)" stroke-width="10" stroke-dasharray="52 137" stroke-dashoffset="-92" stroke-linecap="round"/>
-          <circle cx="78" cy="85" r="30" stroke="var(--emerald)" stroke-width="10" stroke-dasharray="30 159" stroke-dashoffset="-152" stroke-linecap="round"/>
-          <text x="78" y="83" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700" font-family="var(--font-mono)">¥4.8</text>
-          <text x="78" y="96" text-anchor="middle" fill="var(--muted)" font-size="8.5" font-family="var(--font-body)">日均开销</text>
-          <!-- 右侧订阅条目 -->
-          <rect x="152" y="34" width="154" height="32" rx="9" fill="var(--card)" stroke="var(--hairline)" stroke-width="1"/>
-          <circle cx="168" cy="50" r="6" fill="var(--amber)" fill-opacity=".22"/>
-          <circle cx="168" cy="50" r="3" fill="var(--amber)"/>
-          <text x="180" y="48" fill="var(--ink)" font-size="9.5" font-weight="600" font-family="var(--font-body)">iCloud+ 200GB</text>
-          <text x="180" y="59" fill="var(--muted)" font-size="8" font-family="var(--font-mono)">5 天后续费</text>
-          <text x="296" y="53" text-anchor="end" fill="var(--amber)" font-size="9.5" font-weight="700" font-family="var(--font-mono)">¥0.7/天</text>
+          <!-- 三步流水线节点 -->
+          <rect x="14" y="42" width="64" height="44" rx="10" fill="var(--card)" stroke="var(--hairline)"/>
+          <text x="46" y="61" text-anchor="middle" fill="var(--muted)" font-size="8" font-family="var(--font-mono)">STEP 01</text>
+          <text x="46" y="75" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="700" font-family="var(--font-body)">岗位采集</text>
 
-          <rect x="152" y="72" width="154" height="32" rx="9" fill="var(--card)" stroke="var(--hairline)" stroke-width="1"/>
-          <circle cx="168" cy="88" r="6" fill="var(--accent)" fill-opacity=".22"/>
-          <circle cx="168" cy="88" r="3" fill="var(--accent)"/>
-          <text x="180" y="86" fill="var(--ink)" font-size="9.5" font-weight="600" font-family="var(--font-body)">AI 会员年付</text>
-          <text x="180" y="97" fill="var(--muted)" font-size="8" font-family="var(--font-mono)">USD → CNY</text>
-          <text x="296" y="91" text-anchor="end" fill="var(--accent)" font-size="9.5" font-weight="700" font-family="var(--font-mono)">¥2.6/天</text>
+          <path d="M81 64 H95" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M91 60 L96 64 L91 68" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 
-          <rect x="152" y="110" width="154" height="30" rx="9" fill="var(--card)" stroke="var(--hairline)" stroke-width="1"/>
-          <circle cx="168" cy="125" r="6" fill="var(--emerald)" fill-opacity=".22"/>
-          <circle cx="168" cy="125" r="3" fill="var(--emerald)"/>
-          <text x="180" y="128" fill="var(--ink-2)" font-size="9" font-weight="600" font-family="var(--font-body)">音乐年卡 · 112天</text>
-          <text x="296" y="128" text-anchor="end" fill="var(--emerald)" font-size="9.5" font-weight="700" font-family="var(--font-mono)">¥1.5/天</text>
+          <rect x="99" y="42" width="68" height="44" rx="10" fill="var(--card)" stroke="var(--violet)" stroke-opacity=".55"/>
+          <text x="133" y="61" text-anchor="middle" fill="var(--violet)" font-size="8" font-weight="700" font-family="var(--font-mono)">AI 92/100</text>
+          <text x="133" y="75" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="700" font-family="var(--font-body)">五维评分</text>
+
+          <path d="M170 64 H184" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M180 60 L185 64 L180 68" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <rect x="188" y="42" width="118" height="44" rx="10" fill="var(--emerald)" fill-opacity=".14" stroke="var(--emerald)" stroke-opacity=".65"/>
+          <text x="247" y="61" text-anchor="middle" fill="var(--emerald)" font-size="8" font-weight="700" font-family="var(--font-mono)">HUMAN-IN-LOOP</text>
+          <text x="247" y="75" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="700" font-family="var(--font-body)">✓ 人工确认放行</text>
+
+          <!-- 底部终端输出条 -->
+          <rect x="14" y="98" width="292" height="40" rx="10" fill="var(--card)" stroke="var(--hairline)"/>
+          <circle cx="28" cy="118" r="3.5" fill="var(--violet)"/>
+          <text x="38" y="114" fill="var(--ink)" font-size="9" font-weight="600" font-family="var(--font-mono)">$ openjob web --demo</text>
+          <text x="38" y="128" fill="var(--muted)" font-size="8.5" font-family="var(--font-mono)">模拟岗位 → 五维评分 → 等待人工确认</text>
         </svg>
         <div class="visual-badges">
           <span class="card-num">01</span>
-          <span class="status"><i></i>LIVE PWA</span>
+          <span class="status"><i></i>LIVE DEMO</span>
         </div>
       </div>
       <div class="card-body">
         <div class="card-head">
-          <span class="app-icon ic-zhaxi" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <span class="app-icon ic-job" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
           </span>
           <div class="card-titles">
-            <h2><span class="title-txt">朝夕 · Dawn Ledger</span><span class="arrow" aria-hidden="true">↗</span></h2>
-            <span class="card-role">订阅成本账本 · 把年费算到每一天</span>
+            <h2><span class="title-txt">OpenJob · AI 求职工作台</span><span class="arrow" aria-hidden="true">↗</span></h2>
+            <span class="card-role">Python · Bottle · React · TypeScript · SQLite</span>
           </div>
         </div>
-        <p>驾驶舱/经典双布局、多币种实时汇率、OLED 纯黑模式与 AES-256 端对端加密同步，手机安装即用。</p>
-        <div class="card-foot">
-          <span class="card-path">/zhaxi-sub/</span>
-          <span class="card-stack">Vanilla · PWA</span>
-        </div>
-      </div>
-    </a>
-
-    <!-- 02 Focus Room · 沉浸式影院自习室 -->
-    <a class="work-card" href="/focus-room/" data-tags="tool study">
-      <div class="card-visual v-focus" aria-hidden="true">
-        <svg class="scene" viewBox="0 0 320 156" fill="none">
-          <!-- 影院远山暮色剪影 -->
-          <path d="M0 128 Q58 92 122 114 T250 100 T320 116 L320 156 L0 156 Z" fill="#1f2740"/>
-          <path d="M0 138 Q88 112 164 128 T320 122 L320 156 L0 156 Z" fill="#171d30"/>
-          <circle cx="262" cy="54" r="14" fill="#8fa8ff" fill-opacity=".18"/>
-          <circle cx="262" cy="54" r="7" fill="#dce5ff" fill-opacity=".75"/>
-          <!-- 中央毛玻璃番茄计时 -->
-          <rect x="82" y="42" width="156" height="58" rx="14" fill="#0d111d" fill-opacity=".68" stroke="#ffffff" stroke-opacity=".15"/>
-          <text x="160" y="76" text-anchor="middle" fill="#f3f5fc" font-size="28" font-weight="700" letter-spacing="2" font-family="var(--font-mono)">25:00</text>
-          <text x="160" y="92" text-anchor="middle" fill="#9fb2e8" font-size="8.5" letter-spacing="1.5" font-family="var(--font-mono)">DEEP FOCUS · RAIN + LOFI</text>
-          <!-- 底部三轨白噪音混音条 -->
-          <rect x="40" y="114" width="240" height="28" rx="14" fill="#0d111d" fill-opacity=".76" stroke="#ffffff" stroke-opacity=".12"/>
-          <text x="58" y="131" fill="#b7c4e6" font-size="8.5" font-family="var(--font-body)">雨声</text>
-          <rect x="82" y="126" width="44" height="4" rx="2" fill="#2c3654"/>
-          <rect x="82" y="126" width="30" height="4" rx="2" fill="#7b93f2"/>
-          <text x="138" y="131" fill="#b7c4e6" font-size="8.5" font-family="var(--font-body)">壁炉</text>
-          <rect x="162" y="126" width="40" height="4" rx="2" fill="#2c3654"/>
-          <rect x="162" y="126" width="22" height="4" rx="2" fill="#f0a868"/>
-          <text x="214" y="131" fill="#b7c4e6" font-size="8.5" font-family="var(--font-body)">电台</text>
-          <circle cx="246" cy="128" r="3" fill="#48c78e"/>
-          <text x="253" y="131" fill="#dce5ff" font-size="8" font-family="var(--font-mono)">ON</text>
-        </svg>
-        <div class="visual-badges">
-          <span class="card-num">02</span>
-          <span class="status"><i></i>LIVE APP</span>
-        </div>
-      </div>
-      <div class="card-body">
-        <div class="card-head">
-          <span class="app-icon ic-focus" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-          </span>
-          <div class="card-titles">
-            <h2><span class="title-txt">Focus Room · 影院自习室</span><span class="arrow" aria-hidden="true">↗</span></h2>
-            <span class="card-role">沉浸专注空间 · 番茄钟与白噪音混音</span>
+        <p>试着切换岗位，看看五维评分为何变化，再逐条审阅简历改动，决定是否投递。</p>
+        <div class="card-foot job-links">
+            <a class="job-demo" href="https://batianxieshen1.github.io/OpenJob/">在线体验 ↗</a>
+            <a href="https://github.com/Batianxieshen1/OpenJob">GitHub 源码</a>
+            <a href="/blog/posts/openjob-retro.html">项目复盘</a>
           </div>
-        </div>
-        <p>12 帧自然场景影像、多轨环境音混音、24/7 自习电台、双耳节拍与专注热力图，全屏沉浸无打扰。</p>
-        <div class="card-foot">
-          <span class="card-path">/focus-room/</span>
-          <span class="card-stack">Next.js · Audio</span>
-        </div>
       </div>
-    </a>
+    </article>
 
-    <!-- 03 电商增长情报 · Growth Ledger -->
+    <!-- 02 电商增长情报 · Growth Ledger -->
     <a class="work-card" href="/ecommerce-growth-analysis/" data-tags="data">
       <div class="card-visual v-ecom" aria-hidden="true">
         <svg class="scene" viewBox="0 0 320 156" fill="none">
@@ -762,7 +739,7 @@ footer {
           </g>
         </svg>
         <div class="visual-badges">
-          <span class="card-num">03</span>
+          <span class="card-num">02</span>
           <span class="status"><i></i>LIVE DASHBOARD</span>
         </div>
       </div>
@@ -784,58 +761,106 @@ footer {
       </div>
     </a>
 
-    <!-- 04 问律 · DeqBank -->
-    <a class="work-card" href="/deqbank/" data-tags="study">
-      <div class="card-visual v-deq" aria-hidden="true">
+    <!-- 03 Focus Room · 沉浸式影院自习室 -->
+    <a class="work-card" href="/focus-room/" data-tags="tool study">
+      <div class="card-visual v-focus" aria-hidden="true">
         <svg class="scene" viewBox="0 0 320 156" fill="none">
-          <!-- 左侧模拟试题卷面 -->
-          <rect x="14" y="34" width="182" height="106" rx="11" fill="var(--card)" stroke="var(--hairline)"/>
-          <rect x="25" y="46" width="38" height="15" rx="4" fill="var(--vermilion)" fill-opacity=".14"/>
-          <text x="44" y="57" text-anchor="middle" fill="var(--vermilion)" font-size="8.5" font-weight="700" font-family="var(--font-body)">单选</text>
-          <text x="70" y="57" fill="var(--muted)" font-size="8.5" font-family="var(--font-mono)">Q14 / 216 · 8 SETS</text>
-          <rect x="25" y="69" width="150" height="7" rx="3.5" fill="var(--ink)" fill-opacity=".2"/>
-          <rect x="25" y="81" width="112" height="6" rx="3" fill="var(--ink)" fill-opacity=".12"/>
-          <!-- 选项条 -->
-          <rect x="25" y="96" width="156" height="16" rx="5" fill="var(--emerald)" fill-opacity=".14" stroke="var(--emerald)" stroke-opacity=".5"/>
-          <text x="34" y="107" fill="var(--emerald)" font-size="8.5" font-weight="700" font-family="var(--font-mono)">A ✓ 个人信息处理合法性基础</text>
-          <rect x="25" y="117" width="156" height="15" rx="5" fill="var(--stage)"/>
-          <text x="34" y="128" fill="var(--muted)" font-size="8.5" font-family="var(--font-mono)">B   先遮答案 · 主动回忆模式</text>
-          <!-- 右侧答题卡矩阵 + 朱印 -->
-          <rect x="206" y="34" width="100" height="106" rx="11" fill="var(--card)" stroke="var(--hairline)"/>
-          <text x="218" y="51" fill="var(--muted)" font-size="8" font-family="var(--font-mono)">ANSWER SHEET</text>
-          <g transform="translate(218, 60)">
-            <rect x="0" y="0" width="14" height="14" rx="4" fill="var(--emerald)" fill-opacity=".75"/>
-            <rect x="20" y="0" width="14" height="14" rx="4" fill="var(--emerald)" fill-opacity=".75"/>
-            <rect x="40" y="0" width="14" height="14" rx="4" fill="var(--vermilion)" fill-opacity=".7"/>
-            <rect x="60" y="0" width="14" height="14" rx="4" fill="var(--emerald)" fill-opacity=".75"/>
-            <rect x="0" y="20" width="14" height="14" rx="4" fill="var(--emerald)" fill-opacity=".75"/>
-            <rect x="20" y="20" width="14" height="14" rx="4" fill="var(--amber)" fill-opacity=".8"/>
-            <rect x="40" y="20" width="14" height="14" rx="4" fill="var(--stage-2)"/>
-            <rect x="60" y="20" width="14" height="14" rx="4" fill="var(--stage-2)"/>
-          </g>
-          <!-- 朱砂小印 -->
-          <rect x="266" y="104" width="28" height="28" rx="6" fill="var(--vermilion)" transform="rotate(-6 280 118)"/>
-          <text x="280" y="123" text-anchor="middle" fill="#faf8f3" font-size="13" font-weight="700" font-family="var(--font-body)" transform="rotate(-6 280 118)">律</text>
+          <!-- 影院远山暮色剪影 -->
+          <path d="M0 128 Q58 92 122 114 T250 100 T320 116 L320 156 L0 156 Z" fill="#1f2740"/>
+          <path d="M0 138 Q88 112 164 128 T320 122 L320 156 L0 156 Z" fill="#171d30"/>
+          <circle cx="262" cy="54" r="14" fill="#8fa8ff" fill-opacity=".18"/>
+          <circle cx="262" cy="54" r="7" fill="#dce5ff" fill-opacity=".75"/>
+          <!-- 中央毛玻璃番茄计时 -->
+          <rect x="82" y="42" width="156" height="58" rx="14" fill="#0d111d" fill-opacity=".68" stroke="#ffffff" stroke-opacity=".15"/>
+          <text x="160" y="76" text-anchor="middle" fill="#f3f5fc" font-size="28" font-weight="700" letter-spacing="2" font-family="var(--font-mono)">25:00</text>
+          <text x="160" y="92" text-anchor="middle" fill="#9fb2e8" font-size="8.5" letter-spacing="1.5" font-family="var(--font-mono)">DEEP FOCUS · RAIN + LOFI</text>
+          <!-- 底部三轨白噪音混音条 -->
+          <rect x="40" y="114" width="240" height="28" rx="14" fill="#0d111d" fill-opacity=".76" stroke="#ffffff" stroke-opacity=".12"/>
+          <text x="58" y="131" fill="#b7c4e6" font-size="8.5" font-family="var(--font-body)">雨声</text>
+          <rect x="82" y="126" width="44" height="4" rx="2" fill="#2c3654"/>
+          <rect x="82" y="126" width="30" height="4" rx="2" fill="#7b93f2"/>
+          <text x="138" y="131" fill="#b7c4e6" font-size="8.5" font-family="var(--font-body)">壁炉</text>
+          <rect x="162" y="126" width="40" height="4" rx="2" fill="#2c3654"/>
+          <rect x="162" y="126" width="22" height="4" rx="2" fill="#f0a868"/>
+          <text x="214" y="131" fill="#b7c4e6" font-size="8.5" font-family="var(--font-body)">电台</text>
+          <circle cx="246" cy="128" r="3" fill="#48c78e"/>
+          <text x="253" y="131" fill="#dce5ff" font-size="8" font-family="var(--font-mono)">ON</text>
         </svg>
         <div class="visual-badges">
-          <span class="card-num">04</span>
-          <span class="status"><i></i>OFFLINE HTML</span>
+          <span class="card-num">03</span>
+          <span class="status"><i></i>LIVE APP</span>
         </div>
       </div>
       <div class="card-body">
         <div class="card-head">
-          <span class="app-icon ic-deq" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span class="app-icon ic-focus" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
           </span>
           <div class="card-titles">
-            <h2><span class="title-txt">问律 · DeqBank</span><span class="arrow" aria-hidden="true">↗</span></h2>
-            <span class="card-role">期末刷题单文件 · 216 题 8 套等值卷</span>
+            <h2><span class="title-txt">Focus Room · 影院自习室</span><span class="arrow" aria-hidden="true">↗</span></h2>
+            <span class="card-role">沉浸专注空间 · 番茄钟与白噪音混音</span>
           </div>
         </div>
-        <p>大数据伦理与法律考前冲刺工具：法典宣纸/靛蓝极光双皮肤、分组答题卡、错题本与主动回忆遮罩。</p>
+        <p>12 帧自然场景影像、多轨环境音混音、24/7 自习电台、双耳节拍与专注热力图，全屏沉浸无打扰。</p>
         <div class="card-foot">
-          <span class="card-path">/deqbank/</span>
-          <span class="card-stack">Zero-Dep HTML</span>
+          <span class="card-path">/focus-room/</span>
+          <span class="card-stack">Next.js · Audio</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- 04 朝夕 · 订阅每日成本账本 -->
+    <a class="work-card" href="/zhaxi-sub/" data-tags="tool">
+      <div class="card-visual v-zhaxi" aria-hidden="true">
+        <svg class="scene" viewBox="0 0 320 156" fill="none">
+          <!-- 左侧环形占比图 -->
+          <rect x="14" y="34" width="128" height="106" rx="12" fill="var(--card)" stroke="var(--hairline)" stroke-width="1"/>
+          <circle cx="78" cy="85" r="30" stroke="var(--stage-2)" stroke-width="10"/>
+          <circle cx="78" cy="85" r="30" stroke="var(--amber)" stroke-width="10" stroke-dasharray="84 105" stroke-dashoffset="0" stroke-linecap="round"/>
+          <circle cx="78" cy="85" r="30" stroke="var(--accent)" stroke-width="10" stroke-dasharray="52 137" stroke-dashoffset="-92" stroke-linecap="round"/>
+          <circle cx="78" cy="85" r="30" stroke="var(--emerald)" stroke-width="10" stroke-dasharray="30 159" stroke-dashoffset="-152" stroke-linecap="round"/>
+          <text x="78" y="83" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700" font-family="var(--font-mono)">¥4.8</text>
+          <text x="78" y="96" text-anchor="middle" fill="var(--muted)" font-size="8.5" font-family="var(--font-body)">日均开销</text>
+          <!-- 右侧订阅条目 -->
+          <rect x="152" y="34" width="154" height="32" rx="9" fill="var(--card)" stroke="var(--hairline)" stroke-width="1"/>
+          <circle cx="168" cy="50" r="6" fill="var(--amber)" fill-opacity=".22"/>
+          <circle cx="168" cy="50" r="3" fill="var(--amber)"/>
+          <text x="180" y="48" fill="var(--ink)" font-size="9.5" font-weight="600" font-family="var(--font-body)">iCloud+ 200GB</text>
+          <text x="180" y="59" fill="var(--muted)" font-size="8" font-family="var(--font-mono)">5 天后续费</text>
+          <text x="296" y="53" text-anchor="end" fill="var(--amber)" font-size="9.5" font-weight="700" font-family="var(--font-mono)">¥0.7/天</text>
+
+          <rect x="152" y="72" width="154" height="32" rx="9" fill="var(--card)" stroke="var(--hairline)" stroke-width="1"/>
+          <circle cx="168" cy="88" r="6" fill="var(--accent)" fill-opacity=".22"/>
+          <circle cx="168" cy="88" r="3" fill="var(--accent)"/>
+          <text x="180" y="86" fill="var(--ink)" font-size="9.5" font-weight="600" font-family="var(--font-body)">AI 会员年付</text>
+          <text x="180" y="97" fill="var(--muted)" font-size="8" font-family="var(--font-mono)">USD → CNY</text>
+          <text x="296" y="91" text-anchor="end" fill="var(--accent)" font-size="9.5" font-weight="700" font-family="var(--font-mono)">¥2.6/天</text>
+
+          <rect x="152" y="110" width="154" height="30" rx="9" fill="var(--card)" stroke="var(--hairline)" stroke-width="1"/>
+          <circle cx="168" cy="125" r="6" fill="var(--emerald)" fill-opacity=".22"/>
+          <circle cx="168" cy="125" r="3" fill="var(--emerald)"/>
+          <text x="180" y="128" fill="var(--ink-2)" font-size="9" font-weight="600" font-family="var(--font-body)">音乐年卡 · 112天</text>
+          <text x="296" y="128" text-anchor="end" fill="var(--emerald)" font-size="9.5" font-weight="700" font-family="var(--font-mono)">¥1.5/天</text>
+        </svg>
+        <div class="visual-badges">
+          <span class="card-num">04</span>
+          <span class="status"><i></i>LIVE PWA</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <span class="app-icon ic-zhaxi" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          </span>
+          <div class="card-titles">
+            <h2><span class="title-txt">朝夕 · Dawn Ledger</span><span class="arrow" aria-hidden="true">↗</span></h2>
+            <span class="card-role">订阅成本账本 · 把年费算到每一天</span>
+          </div>
+        </div>
+        <p>驾驶舱/经典双布局、多币种实时汇率、OLED 纯黑模式与 AES-256 端对端加密同步，手机安装即用。</p>
+        <div class="card-foot">
+          <span class="card-path">/zhaxi-sub/</span>
+          <span class="card-stack">Vanilla · PWA</span>
         </div>
       </div>
     </a>
@@ -892,54 +917,58 @@ footer {
       </div>
     </a>
 
-    <!-- 06 OpenJob · AI 求职工作台 -->
-    <a class="work-card" href="https://github.com/Batianxieshen1/OpenJob" target="_blank" rel="noopener noreferrer" data-tags="data tool">
-      <div class="card-visual v-job" aria-hidden="true">
+    <!-- 06 问律 · DeqBank -->
+    <a class="work-card" href="/deqbank/" data-tags="study">
+      <div class="card-visual v-deq" aria-hidden="true">
         <svg class="scene" viewBox="0 0 320 156" fill="none">
-          <!-- 三步流水线节点 -->
-          <rect x="14" y="42" width="64" height="44" rx="10" fill="var(--card)" stroke="var(--hairline)"/>
-          <text x="46" y="61" text-anchor="middle" fill="var(--muted)" font-size="8" font-family="var(--font-mono)">STEP 01</text>
-          <text x="46" y="75" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="700" font-family="var(--font-body)">岗位采集</text>
-
-          <path d="M81 64 H95" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M91 60 L96 64 L91 68" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-
-          <rect x="99" y="42" width="68" height="44" rx="10" fill="var(--card)" stroke="var(--violet)" stroke-opacity=".55"/>
-          <text x="133" y="61" text-anchor="middle" fill="var(--violet)" font-size="8" font-weight="700" font-family="var(--font-mono)">AI 92/100</text>
-          <text x="133" y="75" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="700" font-family="var(--font-body)">五维评分</text>
-
-          <path d="M170 64 H184" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M180 60 L185 64 L180 68" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-
-          <rect x="188" y="42" width="118" height="44" rx="10" fill="var(--emerald)" fill-opacity=".14" stroke="var(--emerald)" stroke-opacity=".65"/>
-          <text x="247" y="61" text-anchor="middle" fill="var(--emerald)" font-size="8" font-weight="700" font-family="var(--font-mono)">HUMAN-IN-LOOP</text>
-          <text x="247" y="75" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="700" font-family="var(--font-body)">✓ 人工确认放行</text>
-
-          <!-- 底部终端输出条 -->
-          <rect x="14" y="98" width="292" height="40" rx="10" fill="var(--card)" stroke="var(--hairline)"/>
-          <circle cx="28" cy="118" r="3.5" fill="var(--violet)"/>
-          <text x="38" y="114" fill="var(--ink)" font-size="9" font-weight="600" font-family="var(--font-mono)">$ openjob pipeline --local</text>
-          <text x="38" y="128" fill="var(--muted)" font-size="8.5" font-family="var(--font-mono)">采集 47 → 去重 12 → 已生成定向简历，等待人工确认</text>
+          <!-- 左侧模拟试题卷面 -->
+          <rect x="14" y="34" width="182" height="106" rx="11" fill="var(--card)" stroke="var(--hairline)"/>
+          <rect x="25" y="46" width="38" height="15" rx="4" fill="var(--vermilion)" fill-opacity=".14"/>
+          <text x="44" y="57" text-anchor="middle" fill="var(--vermilion)" font-size="8.5" font-weight="700" font-family="var(--font-body)">单选</text>
+          <text x="70" y="57" fill="var(--muted)" font-size="8.5" font-family="var(--font-mono)">Q14 / 216 · 8 SETS</text>
+          <rect x="25" y="69" width="150" height="7" rx="3.5" fill="var(--ink)" fill-opacity=".2"/>
+          <rect x="25" y="81" width="112" height="6" rx="3" fill="var(--ink)" fill-opacity=".12"/>
+          <!-- 选项条 -->
+          <rect x="25" y="96" width="156" height="16" rx="5" fill="var(--emerald)" fill-opacity=".14" stroke="var(--emerald)" stroke-opacity=".5"/>
+          <text x="34" y="107" fill="var(--emerald)" font-size="8.5" font-weight="700" font-family="var(--font-mono)">A ✓ 个人信息处理合法性基础</text>
+          <rect x="25" y="117" width="156" height="15" rx="5" fill="var(--stage)"/>
+          <text x="34" y="128" fill="var(--muted)" font-size="8.5" font-family="var(--font-mono)">B   先遮答案 · 主动回忆模式</text>
+          <!-- 右侧答题卡矩阵 + 朱印 -->
+          <rect x="206" y="34" width="100" height="106" rx="11" fill="var(--card)" stroke="var(--hairline)"/>
+          <text x="218" y="51" fill="var(--muted)" font-size="8" font-family="var(--font-mono)">ANSWER SHEET</text>
+          <g transform="translate(218, 60)">
+            <rect x="0" y="0" width="14" height="14" rx="4" fill="var(--emerald)" fill-opacity=".75"/>
+            <rect x="20" y="0" width="14" height="14" rx="4" fill="var(--emerald)" fill-opacity=".75"/>
+            <rect x="40" y="0" width="14" height="14" rx="4" fill="var(--vermilion)" fill-opacity=".7"/>
+            <rect x="60" y="0" width="14" height="14" rx="4" fill="var(--emerald)" fill-opacity=".75"/>
+            <rect x="0" y="20" width="14" height="14" rx="4" fill="var(--emerald)" fill-opacity=".75"/>
+            <rect x="20" y="20" width="14" height="14" rx="4" fill="var(--amber)" fill-opacity=".8"/>
+            <rect x="40" y="20" width="14" height="14" rx="4" fill="var(--stage-2)"/>
+            <rect x="60" y="20" width="14" height="14" rx="4" fill="var(--stage-2)"/>
+          </g>
+          <!-- 朱砂小印 -->
+          <rect x="266" y="104" width="28" height="28" rx="6" fill="var(--vermilion)" transform="rotate(-6 280 118)"/>
+          <text x="280" y="123" text-anchor="middle" fill="#faf8f3" font-size="13" font-weight="700" font-family="var(--font-body)" transform="rotate(-6 280 118)">律</text>
         </svg>
         <div class="visual-badges">
           <span class="card-num">06</span>
-          <span class="status repo"><i></i>OPEN SOURCE</span>
+          <span class="status"><i></i>OFFLINE HTML</span>
         </div>
       </div>
       <div class="card-body">
         <div class="card-head">
-          <span class="app-icon ic-job" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          <span class="app-icon ic-deq" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           </span>
           <div class="card-titles">
-            <h2><span class="title-txt">OpenJob · AI 求职工作台</span><span class="arrow" aria-hidden="true">↗</span></h2>
-            <span class="card-role">本地求职流水线 · 评分、简历与确认投递</span>
+            <h2><span class="title-txt">问律 · DeqBank</span><span class="arrow" aria-hidden="true">↗</span></h2>
+            <span class="card-role">期末刷题单文件 · 216 题 8 套等值卷</span>
           </div>
         </div>
-        <p>本地部署 AI 求职追踪与收件箱同步工作台，把采集、五维评分、JD 改简历与人工放行串成闭环。</p>
+        <p>大数据伦理与法律考前冲刺工具：法典宣纸/靛蓝极光双皮肤、分组答题卡、错题本与主动回忆遮罩。</p>
         <div class="card-foot">
-          <span class="card-path">github.com/Batianxieshen1/OpenJob</span>
-          <span class="card-stack">FastAPI · React</span>
+          <span class="card-path">/deqbank/</span>
+          <span class="card-stack">Zero-Dep HTML</span>
         </div>
       </div>
     </a>
